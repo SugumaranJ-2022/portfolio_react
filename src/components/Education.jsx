@@ -71,12 +71,12 @@ export function Education() {
 
               {/* Top Section */}
               <div className="flex justify-between items-start mb-3">
-              {/* Education Icon */}
-<span className="text-2xl">
-  {edu.degree.includes("MCA") || edu.degree.includes("BCA")
-    ? "🎓"
-    : "📚"}
-</span>
+                {/* Education Icon */}
+                <span className="text-2xl">
+                  {edu.degree.includes("MCA") || edu.degree.includes("BCA")
+                    ? "🎓"
+                    : "📚"}
+                </span>
 
 
                 {/* Current Badge */}
@@ -102,7 +102,7 @@ export function Education() {
               >
                 {edu.degree}
               </h3>
-             <p
+              <p
                 className="gradient-text text-sm font-semibold mb-1"
                 style={{
                   fontFamily: "Times New Roman, serif",
@@ -137,16 +137,16 @@ export function Education() {
                 </span>
               </div>
               {/* Certificate Button */}
-{edu.certificate && (
-  <a
-    href={edu.certificate}
-    target="_blank"
-    rel="noopener noreferrer"
-    className="custom-btn mt-4"
-  >
-    View Certificate
-  </a>
-)}
+              {edu.certificate && (
+                <a
+                  href={edu.certificate}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="custom-btn mt-4"
+                >
+                  View Certificate
+                </a>
+              )}
             </motion.div>
           ))}
         </div>

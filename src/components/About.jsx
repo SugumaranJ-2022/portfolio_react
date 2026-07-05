@@ -132,8 +132,8 @@ export function About() {
           className="about-mini-stats"
         >
           {[
-            { icon: "🚀", number: "10+", label: "Projects Completed" },
-            { icon: "</>", number: "5+", label: "Technologies" },
+            { icon: "🚀", number: "20+", label: "Projects Completed" },
+            { icon: "</>", number: "6+", label: "Technologies" },
             { icon: "👥", number: "100%", label: "Commitment" },
             { icon: "🎯", number: "24/7", label: "Learning" },
           ].map((item, i) => (
@@ -158,7 +158,7 @@ export function About() {
             href={personalInfo.linkedin}
             target="_blank"
             rel="noopener noreferrer"
-            className="about-btn primary"
+            className="certificate-btn"
           >
             <i className="fab fa-linkedin"></i> LinkedIn
           </a>
@@ -167,12 +167,12 @@ export function About() {
             href={personalInfo.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="about-btn secondary"
+            className="certificate-btn"
           >
             <i className="fab fa-github"></i> GitHub
           </a>
 
-          <a href="#contact" className="about-btn primary">
+          <a href="#contact" className="certificate-btn">
             ✉️ Hire Me
           </a>
         </motion.div>

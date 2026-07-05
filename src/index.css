@@ -548,8 +548,8 @@ body {
 
 .hero-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.2rem, 5vw, 4rem);
-  font-weight: 900;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 800;
   line-height: 1.1;
   margin-bottom: 18px;
   color: var(--text-primary);

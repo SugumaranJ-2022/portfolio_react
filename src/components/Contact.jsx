@@ -186,85 +186,50 @@ ${form.message}`;
             </p>
 
             <form onSubmit={handleSubmit} className="contact-form">
-              <label>YOUR NAME</label>
+              <label>Your Name</label>
               <input
                 name="name"
                 value={form.name}
                 onChange={handleChange}
                 required
-                placeholder="John Doe"
+                placeholder="John "
               />
 
-              <label>EMAIL ADDRESS</label>
+              <label>E-Mail Address</label>
               <input
                 type="email"
                 name="email"
                 value={form.email}
                 onChange={handleChange}
                 required
-                placeholder="john@company.com"
+                placeholder="john@gmail.com"
               />
 
-              <label>SUBJECT</label>
+              <label>Subject</label>
               <input
                 name="subject"
                 value={form.subject}
                 onChange={handleChange}
-                placeholder="Job Opportunity / Collaboration"
+                placeholder="Collaboration"
               />
 
-              <label>MESSAGE</label>
+              <label>Message</label>
               <textarea
                 name="message"
                 value={form.message}
                 onChange={handleChange}
                 required
                 rows={6}
-                placeholder="Tell me about the opportunity..."
+                placeholder="Tell me about the Collaboration !...."
               />
 
               <button type="submit">
-                {sent ? "Message Sent!" : "Send Message ↗"}
+                {sent ? "Message Sent!" : "👉 Send Message ↗ 👈"}
               </button>
             </form>
           </motion.div>
         </div>
       </div>
     </section>
-  );
-}
-
-// ============================================================
-//  Footer.jsx
-// ============================================================
-export function Footer() {
-  const year = new Date().getFullYear();
-  return (
-    <footer className="py-10 border-t" style={{ borderColor: "rgba(255,255,255,0.06)" }}>
-      <div className="max-w-7xl mx-auto px-6">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <div className="w-8 h-8 rounded-lg flex items-center justify-center"
-              style={{ background: "linear-gradient(135deg, #00d4ff, #8b5cf6)" }}>
-              <span className="text-white font-bold text-sm">SJ</span>
-            </div>
-            <span className="font-bold gradient-text" style={{ fontFamily: "Times New Roman, serif" }}>Sugumaran J</span>
-          </div>
-
-          <p className="text-xs text-center" style={{ color: "var(--text-secondary)", fontFamily: "Times New Roman, serif" }}>
-            © {year} Sugumaran J · Full Stack Developer · Made with ❤️ in Chennai
-          </p>
-
-          <div className="flex gap-4 text-sm" style={{ color: "var(--text-secondary)" }}>
-            <a href={personalInfo.github} target="_blank" rel="noopener noreferrer"
-              className="hover:text-[#00d4ff] transition-colors">GitHub</a>
-            <a href={personalInfo.linkedin} target="_blank" rel="noopener noreferrer"
-              className="hover:text-[#00d4ff] transition-colors">LinkedIn</a>
-            <a href={`mailto:${personalInfo.email}`}
-              className="hover:text-[#00d4ff] transition-colors">Email</a>
-          </div>
-        </div>
-      </div>
-    </footer>
   );
 }

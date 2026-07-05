@@ -9,13 +9,12 @@ export const personalInfo = {
     "Clean Code Advocate",
   ],
   summary:
-    "Entry-level Junior Full Stack / Web Developer with hands-on experience in designing, developing, and deploying responsive web applications using React.js, JavaScript, Python (Flask), PHP, and MySQL. Passionate about writing clean, maintainable code and continuously improving application performance.",
+    "Aspiring Full Stack Developer passionate about building modern, responsive, and user-focused web applications. Skilled in React.js, JavaScript, Python (Flask), and MySQL, with hands-on experience developing full-stack projects. Committed to writing clean, maintainable code, optimizing performance, and continuously learning new technologies to build scalable digital solutions.",
   email: "Sugumaranjayabalan@gmail.com",
   phone: "+91 93617 45535",
   location: "Chennai, India",
-  resume:
-    "/data/Certificates/Sugumaran_Resume.pdf",
-  photo: "/data/images/Sugumaran_Hd.png",
+  resume: "/data/Certificates/Sugumaran_Resume.pdf",
+  photo: "/data/images/default.png",
   github: "https://github.com/SugumaranJ-2022",
   linkedin: "https://www.linkedin.com/in/sugumaran-j-a12879254",
   instagram: "https://www.instagram.com/_sugumaran_04_/",
@@ -29,8 +28,8 @@ export const techStack = [
     skills: [
       { name: "HTML5", icon: "🌐" },
       { name: "CSS3", icon: "🎨" },
-      { name: "React.js", icon: "⚛️" },
       { name: "JavaScript", icon: "Js" },
+      { name: "React.js", icon: "⚛️" },
       { name: "Bootstrap", icon: "🅱️" },
       { name: "Responsive UI", icon: "📱" },
       { name: "Tailwind CSS", icon: "🎭" },
@@ -91,6 +90,17 @@ export const techStack = [
 
 export const projects = [
   {
+    title: "AJIO Clone — E-Commerce",
+    period: "June 2026 – August 2026",
+    description:
+      "Responsive e-commerce website inspired by AJIO featuring product listings, category browsing, shopping cart, and a modern user interface.",
+    tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    github: "https://github.com/SugumaranJ-2022/ajio",
+    live: "https://ajioluxe.netlify.app/",
+    image: "/data/images/ajio.jpg",
+    featured: true,
+  },
+  {
     title: "Sonnet AI Platform",
     period: "April 2026 – May 2026",
     description:
@@ -132,6 +142,94 @@ export const projects = [
     github: "https://github.com/SugumaranJ-2022/flask-code-analyzer",
     live: "https://flask-code-analyzer.onrender.com/",
     image: "/data/images/code%20analyzer.jpg",
+  },
+  {
+    title: "PreBooking — Movie Ticket Booking",
+    period: "2026",
+    description:
+      "Responsive movie ticket booking web application featuring movie listings, showtime selection, seat booking interface, and a modern user-friendly design. Built with reusable components and optimized for a seamless booking experience.",
+    tech: ["HTML", "CSS", "JavaScript", "Bootstrap"],
+    github: "https://github.com/SugumaranJ-2022/prebooking",
+    live: "https://prebooking-movie.netlify.app/",
+    image: "/data/images/prebooking.jpg",
+    featured: true,
+  },
+  {
+    title: "Electricity Bill Calculator",
+    period: "2026",
+    description:
+      "Web application to calculate electricity bills based on power consumption with an intuitive interface and instant bill estimation.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/electricity_bill",
+    live: "https://electricity-bill-cal.netlify.app/",
+    image: "/data/images/electricity.jpg",
+    featured: false,
+  },
+  {
+    title: "Grade Calculator",
+    period: "2026",
+    description:
+      "Interactive grade calculator that computes student grades, percentages, and performance based on entered marks.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/grade_calculator",
+    live: "https://grade-booking.netlify.app/",
+    image: "/data/images/Grade.jpg",
+    featured: false,
+  },
+  {
+    title: "Movie Ticket Booking System",
+    period: "2026",
+    description:
+      "Movie ticket booking application with seat selection, ticket pricing, and booking confirmation in a responsive interface.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/movie_booking",
+    live: "https://pre-movie-ticket.netlify.app/",
+    image: "/data/images/movie.jpg",
+    featured: false,
+  },
+  {
+    title: "Restaurant Bill Generator",
+    period: "2026",
+    description:
+      "Restaurant billing application that calculates order totals, generates bills, and provides a simple user-friendly interface.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/restaurant_bill",
+    live: "https://pre-restaurant-bill.netlify.app/",
+    image: "/data/images/restaurant.jpg",
+    featured: false,
+  },
+  {
+    title: "Cricket Scoreboard",
+    period: "2026",
+    description:
+      "Cricket scoreboard application for tracking runs, wickets, overs, and match progress with real-time score updates.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/cricket_scoreboard",
+    live: "https://pre-cricket-score.netlify.app/",
+    image: "/data/images/cricket_scoreboard.jpg",
+    featured: false,
+  },
+  {
+    title: "Bank Management Simulator",
+    period: "2026",
+    description:
+      "Bank management simulator supporting account creation, deposits, withdrawals, balance inquiry, and transaction handling.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/bank_simulator",
+    live: "https://pre-bank.netlify.app/",
+    image: "/data/images/bank.jpg",
+    featured: false,
+  },
+  {
+    title: "ATM Simulator",
+    period: "2026",
+    description:
+      "ATM simulator that enables cash withdrawals, deposits, balance checking, and basic banking operations through an interactive interface.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/SugumaranJ-2022/atm_simulator",
+    live: "https://pre-atm.netlify.app/",
+    image: "/data/images/atm.png",
+    featured: false,
   },
   {
     title: "Student Learning Portal",
@@ -177,6 +275,29 @@ export const projects = [
 
 export const experience = [
   {
+    role: "Full Stack Development Intern",
+    company: "IndiWebPros",
+    duration: "June 2026 – August 2026",
+    type: "Virtual",
+    responsibilities: [
+      "Selected for the 8-week IndiWebPros Full Stack Development Internship Program.",
+      "Contributed to live technical modules and participated in community sprints.",
+      "Worked under the guidance of the Program Management Office (PMO).",
+      "Completed a capstone project while collaborating with the team through internal communication channels.",
+    ],
+    skills: [
+      "Full Stack Development",
+      "HTML",
+      "CSS",
+      "JavaScript",
+      "Software Development",
+      "Team Collaboration",
+      "Project Management",
+      "Communication",
+    ],
+    offerLetter: "/data/Certificates/IndiWebPros_Offer_Letter.pdf",
+  },
+  {
     role: "AWS AI-Powered Cloud Engineer",
     company: "AICTE – EduSkills Virtual Internship",
     duration: "April 2026 – June 2026",
@@ -188,24 +309,15 @@ export const experience = [
       "Gained exposure to AWS security, serverless computing, machine learning, and generative AI.",
     ],
     skills: [
-      "AWS",
-      "Cloud Computing",
-      "Amazon S3",
-      "EC2",
-      "VPC",
-      "RDS",
-      "IAM",
-      "AWS Lambda",
-      "Machine Learning",
-      "Generative AI",
-    ],
+      "AWS", "Cloud Computing", "Amazon S3", "EC2", "VPC", "RDS", "IAM", "AWS Lambda", "Machine Learning", "Generative AI",],
     offerLetter: "/data/Certificates/AWS AI-Powered Cloud Engineer_offer_letter.pdf",
+    certificate: "/data/Certificates/AI-Powered Cloud Engineer Virtual Internship.pdf",
   },
   {
     role: "Web Development Intern",
     company: "Sysslan IT Solutions",
     duration: "March 2026 – May 2026",
-    type: "On-site",
+    type: "Virtual",
     responsibilities: [
       "Selected as Web Development Intern for real-world project development.",
       "Worked on research, documentation, and development strategies.",
@@ -249,10 +361,10 @@ export const experience = [
 export const education = [
   {
     degree: "MCA (Master of Computer Applications)",
-    institution: "SRM Institute of Science and Technology",
+    institution: "SRM Institute of Science and Technology (Kattankulathur Campus)",
     location: "Chennai",
     year: "2025 – 2027",
-    score: "Pursuing",
+    score: "CGPA Till 2nd Sem: 9.92",
     status: "current",
   },
   {
@@ -260,7 +372,7 @@ export const education = [
     institution: "Guru Nanak College (Autonomous)",
     location: "Chennai",
     year: "2022 – 2025",
-    score: "CGPA 8.39",
+    score: "CGPA 7. 985",
     status: "completed",
     certificate: "/data/Certificates/consolidate.pdf",
   },
@@ -322,7 +434,7 @@ export const conferences = [
     image: "/data/images/AI_ML.jpg",
     points: [
       "Participated in the seminar on AI & ML Applications in Adaptive Learning and Healthcare.",
-      "Organized by the Department of Computer Applications, SRM IST.",
+      "Organized by the Department of Computer Applications, SRM Institute of Science and Technology.",
       "Gained knowledge in real-world AI and Machine Learning applications.",
       "Improved understanding of adaptive systems and healthcare technology."
     ],

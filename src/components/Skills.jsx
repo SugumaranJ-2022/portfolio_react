@@ -10,11 +10,11 @@ const Skills = () => {
     <section id="skills" className="tech-section">
       <div className="tech-container">
         <h2 className="tech-title">
-  Technical Skills
-</h2>
+          Technical Skills
+        </h2>
 
         <p className="tech-subtitle">
-          Technologies I've worked with across frontend, backend, and tooling.
+          Technologies I've worked with across Frontend, Backend, and Tools.
         </p>
 
         <div className="tech-tabs">
@@ -22,9 +22,8 @@ const Skills = () => {
             <button
               key={tab.category}
               onClick={() => setActiveTab(tab.category)}
-              className={`tech-tab ${
-                activeTab === tab.category ? "active" : ""
-              }`}
+              className={`tech-tab ${activeTab === tab.category ? "active" : ""
+                }`}
             >
               <span>{tab.icon}</span>
               {tab.category}

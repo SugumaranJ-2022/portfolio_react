@@ -79,8 +79,8 @@ function ProjectCard({ project, index, inView }) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-primary text-xs py-2 px-4 flex-1 text-center"
-              style={{ fontSize: "0.8rem" }}
+              className="certificate-btn"
+              style={{ fontSize: "1rem" }}
             >
               🌐 Live
             </a>
@@ -90,8 +90,8 @@ function ProjectCard({ project, index, inView }) {
               href={project.github}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn-ghost text-xs py-2 px-4 flex-1 text-center"
-              style={{ fontSize: "0.8rem" }}
+              className="certificate-btn"
+              style={{ fontSize: "1rem" }}
             >
               GitHub
             </a>

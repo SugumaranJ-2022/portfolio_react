@@ -10,6 +10,7 @@ function ParticleCanvas() {
     if (!canvas) return;
 
     const ctx = canvas.getContext("2d");
+
     let W = (canvas.width = window.innerWidth);
     let H = (canvas.height = window.innerHeight);
 
@@ -30,7 +31,7 @@ function ParticleCanvas() {
       particles.forEach((p) => {
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 212, 255, ${p.alpha})`;
+        ctx.fillStyle = `rgba(0,212,255,${p.alpha})`;
         ctx.fill();
 
         p.x += p.vx;
@@ -73,7 +74,7 @@ function useTyping(phrases, speed = 60, pause = 1800, erase = 40) {
   const [typing, setTyping] = useState(true);
 
   useEffect(() => {
-    if (!phrases || phrases.length === 0) return;
+    if (!phrases?.length) return;
 
     let timeout;
     const current = phrases[idx];
@@ -97,7 +98,7 @@ function useTyping(phrases, speed = 60, pause = 1800, erase = 40) {
     }
 
     return () => clearTimeout(timeout);
-  }, [text, typing, idx, phrases, speed, pause, erase]);
+  }, [text, typing, idx]);
 
   return text;
 }
@@ -108,37 +109,32 @@ const socials = [
     href: "tel:+919361745535",
     icon: "📞",
   },
-
   {
     label: "GitHub",
-    href: personalInfo.github || "https://github.com/SugumaranJ-2022",
-    icon: (
-      <i className="fab fa-github"></i>
-    ),
+    href: personalInfo.github,
+    icon: <i className="fab fa-github"></i>,
   },
-
   {
     label: "LinkedIn",
-    href: personalInfo.linkedin || "https://www.linkedin.com",
-    icon: (
-      <i className="fab fa-linkedin"></i>
-    ),
+    href: personalInfo.linkedin,
+    icon: <i className="fab fa-linkedin"></i>,
   },
   {
     label: "WhatsApp",
-    href: personalInfo.whatsapp || "https://wa.me/919361745535",
-    icon: (
-      <i className="fab fa-whatsapp"></i>
-    ),
+    href: personalInfo.whatsapp,
+    icon: <i className="fab fa-whatsapp"></i>,
   },
 ];
+
 export default function Hero() {
-  const typedText = useTyping(personalInfo.taglines || ["Building Modern Web Apps"]);
+  const typedText = useTyping(
+    personalInfo.taglines || ["Building Modern Web Apps"]
+  );
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden hero-section"
+      className="relative min-h-screen flex items-center overflow-hidden hero-section"
     >
       <div
         className="floating-orb w-[500px] h-[500px] top-[-100px] right-[-150px]"
@@ -147,60 +143,77 @@ export default function Hero() {
 
       <div
         className="floating-orb w-[400px] h-[400px] bottom-[-100px] left-[-120px]"
-        style={{ background: "#00d4ff", animationDelay: "4s" }}
+        style={{
+          background: "#00d4ff",
+          animationDelay: "4s",
+        }}
       />
 
       <ParticleCanvas />
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 pt-20 pb-0 w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 pt-24">
+
+        <div className="grid lg:grid-cols-[45%_55%] gap-8 items-center">
+
+          {/* LEFT */}
+
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-left"
+            transition={{ duration: 0.8 }}
           >
+
             <h1 className="hero-title">
               👋 Hello, I'm{" "}
-              <span className="gradient-text">{personalInfo.name}</span>
+              <span className="gradient-text">
+                {personalInfo.name}
+              </span>
             </h1>
 
-            <p className="hero-role">{personalInfo.role}</p>
+            <p className="hero-role">
+              {personalInfo.role}
+            </p>
 
             <div className="hero-typing">
               {typedText}
               <span className="cursor-blink" />
             </div>
 
-            <p className="hero-summary">{personalInfo.summary}</p>
+            <p className="hero-summary">
+              {personalInfo.summary}
+            </p>
 
             <div className="flex flex-wrap gap-4 mb-10">
+
               <a
                 href={personalInfo.resume}
                 target="_blank"
-                rel="noopener noreferrer"
-                className="btn-primary relative z-10"
+                rel="noreferrer"
+                className="certificate-btn"
               >
                 Download Resume
               </a>
-              <a href="#projects" className="btn-ghost">
+
+              <a href="#projects" className="certificate-btn">
                 View Work ↓
               </a>
 
-              <a href="#contact" className="btn-ghost">
+              <a href="#contact" className="certificate-btn">
                 Get in Touch →
               </a>
 
             </div>
-            <div className="flex items-center gap-4">
+
+            <div className="flex gap-4">
+
               {socials.map((s) => (
+
                 <motion.a
                   key={s.label}
                   href={s.href}
                   target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.label}
-                  whileHover={{ scale: 1.15, y: -3 }}
+                  rel="noreferrer"
+                  whileHover={{ scale: 1.1, y: -4 }}
                   whileTap={{ scale: 0.95 }}
                   className="social-circle"
                 >
@@ -210,21 +223,22 @@ export default function Hero() {
                 </motion.a>
               ))}
             </div>
-
-
           </motion.div>
-
+          {/* RIGHT */}
           <motion.div
-            initial={{ opacity: 0, x: 40 }}
+            initial={{ opacity: 0, x: 60 }}
             animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            transition={{
+              duration: 0.8,
+              delay: 0.2,
+            }}
             className="flex justify-center lg:justify-end"
           >
-            <div className="hero-photo-frame p-5 rounded-[2rem]">
+            <div className="w-full max-w-[500px] rounded-[30px] p-[5px] bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500 shadow-2xl">
               <img
                 src={personalInfo.photo}
                 alt={personalInfo.name}
-                className="w-[260px] md:w-[320px] h-[330px] md:h-[400px] object-cover rounded-[1.5rem] bg-white"
+                className="w-full h-[500px] lg:h-[75vh] object-cover rounded-[26px] bg-white"
               />
             </div>
           </motion.div>

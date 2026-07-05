@@ -1,6 +1,3 @@
-// ============================================================
-//  Experience.jsx — Timeline-style internship experience
-// ============================================================
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { experience } from "../data/portfolioData";
@@ -125,32 +122,32 @@ export default function Experience() {
                     </span>
                   ))}
                 </div>
-<div className="flex flex-wrap gap-4 mt-5">
+                <div className="flex flex-wrap gap-4 mt-5">
 
-  {exp.offerLetter && (
-    <a
-      href={exp.offerLetter}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="custom-btn"
-    >
-      Offer Letter
-    </a>
-  )}
+                  {exp.offerLetter && (
+                    <a
+                      href={exp.offerLetter}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="custom-btn"
+                    >
+                      Offer Letter
+                    </a>
+                  )}
 
-  {exp.certificate && (
-    <a
-      href={exp.certificate}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="custom-btn"
-    >
-      View Certificate
-    </a>
-  )}
+                  {exp.certificate && (
+                    <a
+                      href={exp.certificate}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="custom-btn"
+                    >
+                      View Certificate
+                    </a>
+                  )}
 
-</div>
-</div>
+                </div>
+              </div>
             </motion.div>
           ))}
         </div>
