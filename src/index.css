@@ -27,6 +27,20 @@
   --glow-cyan: 0 0 20px rgba(0, 212, 255, 0.3);
   --glow-purple: 0 0 20px rgba(139, 92, 246, 0.3);
   --font-serif: 'Times New Roman', 'Playfair Display', Georgia, serif;
+  --font-heading: 'Times New Roman', 'Playfair Display', Georgia, serif;
+  
+  /* Modern brand system variables */
+  --accent-cyan: #0ea5e9;
+  --accent-blue: #2563eb;
+  --accent-purple: #7c3aed;
+  --text-brand: #1d4ed8;
+  --text-brand-glow: rgba(37, 99, 235, 0.15);
+  --primary-gradient: linear-gradient(135deg, #1d4ed8 0%, #2563eb 50%, #6d28d9 100%);
+  --bg-brand-opacity: rgba(37, 99, 235, 0.08);
+  --border-brand-opacity: rgba(37, 99, 235, 0.25);
+  --card-border-default: rgba(37, 99, 235, 0.12);
+  --card-border-hover: rgba(37, 99, 235, 0.35);
+  --card-shadow-hover: 0 8px 28px rgba(37, 99, 235, 0.12);
 }
 
 [data-theme="light"] {
@@ -41,29 +55,54 @@
   --hero-bg: linear-gradient(135deg, #f8fbff 0%, #eaf2ff 100%);
   --glow-cyan: 0 10px 35px rgba(14, 165, 233, 0.18);
   --glow-purple: 0 10px 35px rgba(139, 92, 246, 0.18);
+  
+  --text-brand: #1D4ED8;
+  --text-brand-glow: rgba(37, 99, 235, 0.15);
+  --primary-gradient: linear-gradient(135deg, #1D4ED8 0%, #2563eb 50%, #6D28D9 100%);
+  --bg-brand-opacity: rgba(37, 99, 235, 0.08);
+  --border-brand-opacity: rgba(37, 99, 235, 0.25);
+  --card-border-default: rgba(37, 99, 235, 0.12);
+  --card-border-hover: rgba(37, 99, 235, 0.35);
+  --card-shadow-hover: 0 8px 28px rgba(37, 99, 235, 0.12);
+}
+
+[data-theme="dark"] {
+  --text-brand: #00D4FF;
+  --text-brand-glow: rgba(0, 212, 255, 0.3);
+  --primary-gradient: linear-gradient(135deg, #00D4FF 0%, #2563eb 50%, #8B5CF6 100%);
+  --bg-brand-opacity: rgba(0, 212, 255, 0.12);
+  --border-brand-opacity: rgba(0, 212, 255, 0.3);
+  --card-border-default: rgba(0, 212, 255, 0.18);
+  --card-border-hover: rgba(0, 212, 255, 0.45);
+  --card-shadow-hover: 0 8px 30px rgba(0, 212, 255, 0.22), 0 0 25px rgba(139, 92, 246, 0.15);
 }
 
 /* =========================================================
-   GLOBAL DARK BLUE OVERRIDE
-========================================================= */
-
-:root {
-  --accent-cyan: #2563eb;
-  --accent-blue: #1d4ed8;
-  --accent-purple: #6d28d9;
-}
-
-/* =========================================================
-   ALL LIGHT BLUE TEXT → DARK BLUE
+   DYNAMIC COLOR GRADIENT & BRAND OVERRIDES
 ========================================================= */
 
 .gradient-text,
+.hero-name {
+  background: var(--primary-gradient) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+  display: inline-block;
+}
+
+.section-title {
+  background: var(--primary-gradient) !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  color: transparent !important;
+}
+
 .text-cyan,
 .text-blue,
 .text-primary-blue,
-.section-title,
 .hero-typing,
-.hero-name,
 .about-highlight,
 .project-link,
 .cert-link,
@@ -71,7 +110,7 @@
 .nav-link.active,
 .nav-link:hover,
 a:hover {
-  color: #1d4ed8 !important;
+  color: var(--text-brand) !important;
 }
 
 /* =========================================================
@@ -86,9 +125,9 @@ a:hover {
 .conference-tag,
 .cert-org,
 .date-badge {
-  background: rgba(37, 99, 235, 0.10) !important;
-  border: 1px solid rgba(37, 99, 235, 0.30) !important;
-  color: #1d4ed8 !important;
+  background: var(--bg-brand-opacity) !important;
+  border: 1px solid var(--border-brand-opacity) !important;
+  color: var(--text-brand) !important;
 }
 
 /* =========================================================
@@ -98,15 +137,16 @@ a:hover {
 .btn-outline,
 .project-btn-outline,
 .github-btn {
-  border: 1px solid #1d4ed8 !important;
-  color: #1d4ed8 !important;
+  border: 1px solid var(--text-brand) !important;
+  color: var(--text-brand) !important;
 }
 
 .btn-outline:hover,
 .project-btn-outline:hover,
 .github-btn:hover {
-  background: #1d4ed8 !important;
+  background: var(--primary-gradient) !important;
   color: #ffffff !important;
+  border-color: transparent !important;
 }
 
 .btn-primary,
@@ -114,10 +154,9 @@ a:hover {
 .live-btn,
 .resume-btn,
 .contact-btn.call {
-  background: linear-gradient(135deg,
-      #1d4ed8,
-      #6d28d9) !important;
+  background: var(--primary-gradient) !important;
   color: #ffffff !important;
+  border: none !important;
 }
 
 /* =========================================================
@@ -130,7 +169,7 @@ a:hover {
 .about-card-icon,
 .contact-info-icon i,
 .footer-socials a {
-  color: #1d4ed8 !important;
+  color: var(--text-brand) !important;
 }
 
 /* =========================================================
@@ -140,8 +179,8 @@ a:hover {
 .footer-socials a,
 .social-circle,
 .social-btn {
-  background: rgba(37, 99, 235, 0.08) !important;
-  border: 1px solid rgba(37, 99, 235, 0.25) !important;
+  background: var(--bg-brand-opacity) !important;
+  border: 1px solid var(--border-brand-opacity) !important;
 }
 
 /* =========================================================
@@ -156,7 +195,7 @@ a:hover {
 .education-card,
 .experience-card,
 .conference-card {
-  border: 1px solid rgba(37, 99, 235, 0.12) !important;
+  border: 1px solid var(--card-border-default) !important;
 }
 
 /* =========================================================
@@ -167,8 +206,8 @@ a:hover {
 .project-card:hover,
 .about-card:hover,
 .cert-card:hover {
-  border-color: rgba(37, 99, 235, 0.35) !important;
-  box-shadow: 0 8px 28px rgba(37, 99, 235, 0.12) !important;
+  border-color: var(--card-border-hover) !important;
+  box-shadow: var(--card-shadow-hover) !important;
 }
 
 /* =========================================================
@@ -176,12 +215,12 @@ a:hover {
 ========================================================= */
 
 ::selection {
-  background: #1d4ed8;
+  background: var(--text-brand);
   color: white;
 }
 
 ::-moz-selection {
-  background: #1d4ed8;
+  background: var(--text-brand);
   color: white;
 }
 

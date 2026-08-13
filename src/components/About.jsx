@@ -124,28 +124,6 @@ export function About() {
             ))}
           </div>
         </div>
-        <motion.div
-          variants={fadeUp}
-          custom={7}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="about-mini-stats"
-        >
-          {[
-            { icon: "🚀", number: "20+", label: "Projects Completed" },
-            { icon: "</>", number: "6+", label: "Technologies" },
-            { icon: "👥", number: "100%", label: "Commitment" },
-            { icon: "🎯", number: "24/7", label: "Learning" },
-          ].map((item, i) => (
-            <div key={i} className="about-mini-stat">
-              <div className="about-mini-icon">{item.icon}</div>
-              <div>
-                <h3>{item.number}</h3>
-                <p>{item.label}</p>
-              </div>
-            </div>
-          ))}
-        </motion.div>
 
         <motion.div
           variants={fadeUp}
