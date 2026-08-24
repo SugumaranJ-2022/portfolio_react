@@ -24,7 +24,6 @@ export default function Certifications() {
         <motion.div variants={fadeUp} initial="hidden" animate={inView ? "visible" : "hidden"}
           className="text-center mb-16">
           <h2 className="section-title gradient-text">Certifications</h2>
-          <div className="divider" />
           <p className="section-sub mt-4">Verified credentials and professional certificates</p>
         </motion.div>
 

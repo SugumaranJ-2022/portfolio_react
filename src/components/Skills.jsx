@@ -3,7 +3,13 @@ import { techStack } from "../data/portfolioData";
 
 const SkillIcon = ({ icon, name }) => {
   if (icon.startsWith("http") || icon.startsWith("/")) {
-    const isDarkInverted = name === "Flask" || name === "Git/GitHub" || name === "Vercel";
+    const isDarkInverted =
+      name === "Flask" ||
+      name === "Git/GitHub" ||
+      name === "Vercel" ||
+      name === "Render" ||
+      name === "OpenAI API" ||
+      name === "Streamlit";
     return (
       <img
         src={icon}

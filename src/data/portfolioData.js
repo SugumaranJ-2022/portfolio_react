@@ -13,7 +13,7 @@ export const personalInfo = {
   email: "Sugumaranjayabalan@gmail.com",
   phone: "+91 93617 45535",
   location: "Chennai, India",
-  resume: "/data/Certificates/Sugumaran_Resume_Fixed.pdf",
+  resume: "/data/Certificates/Sugumaran_Resume.pdf",
   photo: "/data/images/portfolio_fixed.png",
   github: "https://github.com/SugumaranJ-2022",
   linkedin: "https://www.linkedin.com/in/sugumaran-j-a12879254",
@@ -59,13 +59,13 @@ export const techStack = [
       { name: "Git/GitHub", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/github/github-original.svg" },
       { name: "VS Code", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg" },
       { name: "Netlify", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/netlify/netlify-original.svg" },
-      { name: "Render", icon: "svg-render" },
-      { name: "WAMP", icon: "svg-wamp" },
-      { name: "OpenAI API", icon: "svg-openai" },
+      { name: "Render", icon: "/data/icons/render.svg" },
+      { name: "WAMP", icon: "/data/icons/wampserver.png" },
+      { name: "OpenAI API", icon: "/data/icons/openai.svg" },
       { name: "Vercel", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vercel/vercel-original.svg" },
-      { name: "Streamlit", icon: "svg-streamlit" },
-      { name: "Pylint", icon: "svg-pylint" },
-      { name: "Antigravity", icon: "svg-antigravity" },
+      { name: "Streamlit", icon: "/data/icons/streamlit.svg" },
+      { name: "Pylint", icon: "/data/icons/pylint.svg" },
+      { name: "Antigravity", icon: "/data/icons/antigravity.png" },
       { name: "Postman", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/postman/postman-original.svg" },
       { name: "Docker", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/docker/docker-original.svg" },
       { name: "AWS", icon: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
@@ -100,6 +100,17 @@ export const projects = [
     image: "/data/images/srm timetabe.png",
     featured: true,
   },
+  {
+    title: "Indian Legal Dataset Portal",
+    period: "Cruvels - 2026",
+    description:
+      "AI-powered legal dataset research and management platform designed for collecting, organizing, validating, and managing authoritative Indian legal documents with structured metadata and quality verification workflows.",
+    tech: ["React", "JavaScript", "HTML", "CSS", "AI"],
+    github: "https://github.com/SugumaranJ-2022/indian_legal_dataset_portal",
+    live: "https://indian-legal-dataset-portal.vercel.app/login",
+    image: "/data/images/legal dataset.jpg",
+    featured: true,
+  },
 
   {
     title: "VeriMedia AI",
@@ -108,7 +119,7 @@ export const projects = [
       "AI-powered media verification platform designed to analyze digital content and help identify manipulated, synthetic, or potentially misleading media.",
     tech: ["Python", "AI", "Machine Learning", "Computer Vision"],
     github: "https://github.com/SugumaranJ-2022/VeriMedia_AI",
-    live: "",
+    live: "https://verify-media-ai.vercel.app/",
     image: "/data/images/verimedia-ai.png",
     featured: true,
   },
@@ -296,6 +307,35 @@ export const projects = [
 ];
 
 export const experience = [
+  {
+    role: "AI Engineering Intern",
+    company: "Cruvels",
+    duration: "August 2026 – November 2026",
+    type: "Fully Remote",
+    joiningDate: "13 August 2026",
+    status: "Currently Working",
+    project: "AI Engineering & Intelligent Technology",
+
+    responsibilities: [
+      "Joined Cruvels as an AI Engineering Intern for a three-month fully remote internship.",
+      "Gaining practical exposure to artificial intelligence, machine learning, generative AI, automation, and intelligent product development.",
+      "Working on assigned technical tasks, experimentation, testing, documentation, and software engineering activities under company guidance.",
+      "Participating in technical discussions, reviews, meetings, and collaborative engineering activities.",
+      "Applying AI engineering concepts to assigned tasks while following company engineering, security, confidentiality, and documentation practices.",
+      "Maintaining accurate records of assigned work and progress, communicating blockers promptly, and completing deliverables within agreed timelines.",
+    ],
+
+    skills: [
+      "AI Engineering", "Artificial Intelligence", "Machine Learning",
+      "Generative AI", "Python", "Backend/API Development",
+      "AI Agents", "Automation", "Data Processing",
+      "Model Evaluation", "Software Development", "Git",
+      "Problem Solving", "Technical Documentation", "Team Collaboration",
+    ],
+
+    offerLetter: "/data/Certificates/Cruvels_Offer_Letter_Sugumaran_J.pdf",
+    nda: "/data/Certificates/Cruvels_NDA_Sugumaran_J.pdf",
+  },
   {
     role: "Full Stack Development Intern",
     company: "IndiWebPros",

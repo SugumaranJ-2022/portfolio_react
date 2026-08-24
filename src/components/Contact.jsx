@@ -18,9 +18,8 @@ const contactCards = [
   {
     icon: "👩‍💻",
     label: "Name",
-    value: "Sugumaran J",
+    value: personalInfo.name,
     href: "",
-
   },
   {
     icon: "📱",
@@ -31,13 +30,13 @@ const contactCards = [
   {
     icon: "💼",
     label: "LinkedIn",
-    value: "linkedin.com/in/sugumaran-j",
+    value: personalInfo.linkedin.replace("https://www.", "").replace("https://", ""),
     href: personalInfo.linkedin,
   },
   {
     icon: "🐙",
     label: "GitHub",
-    value: "github.com/SugumaranJ-2022",
+    value: personalInfo.github.replace("https://www.", "").replace("https://", ""),
     href: personalInfo.github,
   },
   {
@@ -107,7 +106,6 @@ ${form.message}`;
           className="text-center mb-14"
         >
           <h2 className="section-title gradient-text">Contact Me</h2>
-          <div className="divider" />
           <p className="section-sub mt-4">
             Have a project, opportunity, or collaboration in mind? I’d love to
             hear from you!

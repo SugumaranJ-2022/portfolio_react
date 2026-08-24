@@ -2,14 +2,14 @@
 //  Projects.jsx — Project cards with hover lift & glow
 // ============================================================
 import { useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion, useInView, AnimatePresence } from "framer-motion";
 import { projects } from "../data/portfolioData";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
   visible: (i = 0) => ({
     opacity: 1, y: 0,
-    transition: { delay: i * 0.1, duration: 0.65, ease: [0.16, 1, 0.3, 1] },
+    transition: { delay: i * 0.05, duration: 0.55, ease: [0.16, 1, 0.3, 1] },
   }),
 };
 
@@ -18,10 +18,12 @@ function ProjectCard({ project, index, inView }) {
 
   return (
     <motion.div
+      layout
       variants={fadeUp}
       custom={index}
       initial="hidden"
       animate={inView ? "visible" : "hidden"}
+      exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ y: -8, boxShadow: "0 24px 64px rgba(0,0,0,0.5), 0 0 40px rgba(0,212,255,0.15)" }}
       className="glass rounded-2xl overflow-hidden flex flex-col cursor-pointer group transition-all duration-300"
       style={{ border: "1px solid rgba(255,255,255,0.07)" }}
@@ -105,6 +107,23 @@ function ProjectCard({ project, index, inView }) {
 export default function Projects() {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
+  const [activeTab, setActiveTab] = useState("All");
+
+  const getProjectCategory = (project) => {
+    const tech = project.tech.map(t => t.toLowerCase());
+    if (tech.includes("python") || tech.includes("ai") || tech.includes("openai api") || tech.includes("machine learning") || tech.includes("streamlit")) {
+      return "Python / AI";
+    }
+    if (tech.includes("php") || tech.includes("mysql") || tech.includes("mongodb") || tech.includes("firebase") || project.title.includes("Portal") || project.title.includes("Rental") || project.title.includes("AJIO")) {
+      return "Full Stack / Backend";
+    }
+    return "Frontend";
+  };
+
+  const filteredProjects = projects.filter(proj => {
+    if (activeTab === "All") return true;
+    return getProjectCategory(proj) === activeTab;
+  });
 
   return (
     <section id="projects" className="section-pad" ref={ref}>
@@ -113,18 +132,35 @@ export default function Projects() {
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-16"
+          className="text-center mb-12"
         >
           <h2 className="section-title gradient-text">My Projects</h2>
-          <div className="divider" />
           <p className="section-sub mt-4">Real-world solutions I've built and deployed</p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {projects.map((proj, i) => (
-            <ProjectCard key={proj.title} project={proj} index={i} inView={inView} />
+        {/* Project category filtering tabs */}
+        <div className="tech-tabs">
+          {["All", "Frontend", "Full Stack / Backend", "Python / AI"].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`tech-tab ${activeTab === tab ? "active" : ""}`}
+            >
+              {tab}
+            </button>
           ))}
         </div>
+
+        <motion.div 
+          layout 
+          className="grid md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+        >
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((proj, i) => (
+              <ProjectCard key={proj.title} project={proj} index={i} inView={inView} />
+            ))}
+          </AnimatePresence>
+        </motion.div>
       </div>
     </section>
   );

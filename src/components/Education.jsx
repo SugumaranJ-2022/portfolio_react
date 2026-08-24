@@ -41,8 +41,6 @@ export function Education() {
             Education
           </h2>
 
-          <div className="divider" />
-
           <p className="section-sub mt-4">
             Academic background and qualifications
           </p>

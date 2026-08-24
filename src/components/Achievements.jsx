@@ -129,7 +129,6 @@ export default function Achievements() {
           <h2 className="section-title gradient-text">
             Conferences & Achievements
           </h2>
-          <div className="divider" />
           <p className="section-sub mt-4">
             Academic events, certificates, research and learning milestones
           </p>
