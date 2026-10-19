@@ -96,7 +96,7 @@ export const projects = [
       "AI-powered timetable management platform designed for SRM students, featuring smart timetable generation, course scheduling, and an intuitive responsive interface.",
     tech: ["React", "JavaScript", "HTML", "CSS", "AI"],
     github: "https://github.com/SugumaranJ-2022/srm-timetable",
-    live: "https://srm-ai-powered-timetable.vercel.app/",
+    live: "https://srm-timetable-one.vercel.app/",
     image: "/data/images/srm timetabe.png",
     featured: true,
   },
