@@ -28,7 +28,7 @@ const contactCards = [
     icon: "✉️",
     label: "Email",
     value: personalInfo.email,
-    href: `mailto:${personalInfo.email}`,
+    href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`,
     copyValue: personalInfo.email,
   },
   {
@@ -277,7 +277,9 @@ export function Contact({ onNotify }) {
 
             <div className="contact-buttons">
               <a
-                href={`mailto:${personalInfo.email}`}
+                href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(personalInfo.email)}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="contact-btn gmail"
               >
                 ✉️ Gmail
