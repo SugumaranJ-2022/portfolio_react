@@ -32,6 +32,15 @@ This portfolio includes a **zero-dependency Node backend** (`server/index.js`) a
 - **Resend (recommended)**: Set `RESEND_API_KEY`, `CONTACT_FROM_EMAIL`, and `CONTACT_TO_EMAIL` in `.env` (or Vercel Environment Variables).
 - **Web3Forms**: Set `WEB3FORMS_ACCESS_KEY` in `.env` (or Vercel Environment Variables).
 
+## Netlify Deployment (`sugumaranj.netlify.app`)
+
+`netlify.toml` routes `/api/contact` and `/api/health` to `netlify/functions/contact.js` and `netlify/functions/health.js`.
+1. Open your Netlify dashboard → **Site configuration → Environment variables**.
+2. Add either:
+   - `WEB3FORMS_ACCESS_KEY` *(easiest for Gmail forwarding)*, **or**
+   - `RESEND_API_KEY` (plus optional `CONTACT_FROM_EMAIL` and `CONTACT_TO_EMAIL`).
+3. Trigger a redeploy (or push to `main`). You can verify it's live by visiting `/api/health`.
+
 ## Vercel Deployment
 
 `api/contact.js` works automatically as a Vercel Serverless Function. Add `RESEND_API_KEY` (or `WEB3FORMS_ACCESS_KEY`) in your Vercel project **Settings -> Environment Variables**, then redeploy.

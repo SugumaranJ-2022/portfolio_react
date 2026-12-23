@@ -86,7 +86,8 @@ export function validateContactPayload(body) {
 export function detectEmailProvider(env = process.env) {
   if (env.RESEND_API_KEY) return "resend";
   if (env.WEB3FORMS_ACCESS_KEY) return "web3forms";
-  return env.VERCEL ? "unconfigured" : "local-storage";
+  const isServerless = Boolean(env.VERCEL || env.NETLIFY || env.AWS_LAMBDA_FUNCTION_NAME);
+  return isServerless ? "unconfigured" : "local-storage";
 }
 
 function buildEmailHtml({ name, email, subject, message, submittedAt }) {
