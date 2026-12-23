@@ -1,6 +1,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { experience } from "../data/portfolioData";
+import { isImageAssetUrl } from "./Lightbox";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -24,7 +25,7 @@ const getCompanyIcon = (company) => {
   return "🏢";
 };
 
-export default function Experience() {
+export default function Experience({ onPreviewImage }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
@@ -42,7 +43,7 @@ export default function Experience() {
       <div className="absolute top-1/3 left-1/4 -translate-y-1/2 w-96 h-96 bg-cyan-500/5 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-1/3 right-1/4 w-80 h-80 bg-purple-500/5 rounded-full blur-[100px] pointer-events-none" />
 
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
@@ -58,10 +59,10 @@ export default function Experience() {
         </motion.div>
 
         {/* Timeline Container */}
-        <div className="relative pl-10 md:pl-16">
+        <div className="relative pl-11 sm:pl-12 md:pl-16">
           
           {/* Main glowing timeline track */}
-          <div className="absolute left-[19px] md:left-[27px] top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#00d4ff] via-[#2563eb]/50 to-transparent opacity-40" />
+          <div className="absolute left-[15px] md:left-[19px] top-4 bottom-4 w-[2px] bg-gradient-to-b from-[#00d4ff] via-[#2563eb]/50 to-transparent opacity-40" />
 
           {experience.map((exp, i) => (
             <motion.div
@@ -70,11 +71,11 @@ export default function Experience() {
               custom={i}
               initial="hidden"
               animate={inView ? "visible" : "hidden"}
-              className="relative mb-12 last:mb-0"
+              className="relative mb-10 md:mb-12 last:mb-0"
             >
               {/* Timeline Icon Node */}
               <div
-                className="absolute left-[-30px] md:left-[-45px] top-1 w-8 h-8 md:w-10 md:h-10 rounded-full border border-cyan-500/30 flex items-center justify-center text-sm md:text-base z-10"
+                className="absolute left-[-44px] sm:left-[-48px] md:left-[-64px] top-2 w-8 h-8 md:w-10 md:h-10 rounded-full border border-cyan-500/30 flex items-center justify-center text-sm md:text-base z-10"
                 style={{
                   background: "var(--bg-secondary)",
                   boxShadow: "0 0 12px rgba(0,212,255,0.15)",
@@ -84,23 +85,23 @@ export default function Experience() {
               </div>
 
               {/* Experience Card */}
-              <div className="glass p-6 md:p-8 rounded-2xl border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-cyan-500/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]">
+              <div className="glass p-5 sm:p-6 md:p-8 rounded-2xl border border-white/5 relative overflow-hidden transition-all duration-300 hover:border-cyan-500/20 hover:shadow-[0_8px_30px_rgb(0,0,0,0.4)]">
                 {/* Accent glow on top border */}
                 <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#00d4ff]/20 to-transparent" />
 
                 {/* Card Content - Full-Width Flow */}
-                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4 mb-6">
-                  <div>
-                    <h3 className="text-2xl font-bold leading-tight" style={{ color: "var(--text-primary)", fontFamily: "Times New Roman, serif" }}>
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-3 md:gap-4 mb-5 md:mb-6">
+                  <div className="min-w-0">
+                    <h3 className="text-xl sm:text-2xl font-bold leading-tight break-words" style={{ color: "var(--text-primary)", fontFamily: "Times New Roman, serif" }}>
                       {exp.role}
                     </h3>
-                    <p className="text-lg font-semibold gradient-text mt-1" style={{ fontFamily: "Times New Roman, serif" }}>
+                    <p className="text-base sm:text-lg font-semibold gradient-text mt-1 break-words" style={{ fontFamily: "Times New Roman, serif" }}>
                       @{exp.company}
                     </p>
                   </div>
 
                   <div className="flex flex-col md:items-end gap-2 shrink-0">
-                    <div className="flex items-center gap-2">
+                    <div className="flex flex-wrap items-center gap-2">
                       <span className="badge">{exp.type}</span>
                       {exp.status && (
                         <span className="badge text-[10px] py-0.5 px-2.5 flex items-center gap-1.5" style={{
@@ -165,16 +166,31 @@ export default function Experience() {
                 {/* Document Attachments */}
                 {(exp.offerLetter || exp.nda || exp.certificate) && (
                   <div className="border-t border-white/5 pt-5 mt-6 flex flex-wrap gap-3">
-                    {exp.offerLetter && (
-                      <a
-                        href={exp.offerLetter}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="custom-btn text-xs py-2 px-4 flex items-center gap-1.5"
-                      >
-                        <span>📄</span> Offer Letter
-                      </a>
-                    )}
+                    {exp.offerLetter &&
+                      (isImageAssetUrl(exp.offerLetter) && onPreviewImage ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onPreviewImage({
+                              src: exp.offerLetter,
+                              title: `${exp.company} — Offer Letter`,
+                            })
+                          }
+                          className="custom-btn text-xs py-2 px-4 flex items-center gap-1.5"
+                          style={{ border: "none", cursor: "pointer" }}
+                        >
+                          <span>📄</span> Offer Letter
+                        </button>
+                      ) : (
+                        <a
+                          href={exp.offerLetter}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="custom-btn text-xs py-2 px-4 flex items-center gap-1.5"
+                        >
+                          <span>📄</span> Offer Letter
+                        </a>
+                      ))}
                     {exp.nda && (
                       <a
                         href={exp.nda}
@@ -185,16 +201,31 @@ export default function Experience() {
                         <span>🔒</span> NDA
                       </a>
                     )}
-                    {exp.certificate && (
-                      <a
-                        href={exp.certificate}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="custom-btn text-xs py-2 px-4 flex items-center gap-1.5"
-                      >
-                        <span>🏆</span> Certificate
-                      </a>
-                    )}
+                    {exp.certificate &&
+                      (isImageAssetUrl(exp.certificate) && onPreviewImage ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onPreviewImage({
+                              src: exp.certificate,
+                              title: `${exp.company} — Certificate`,
+                            })
+                          }
+                          className="custom-btn text-xs py-2 px-4 flex items-center gap-1.5"
+                          style={{ border: "none", cursor: "pointer" }}
+                        >
+                          <span>🏆</span> Certificate
+                        </button>
+                      ) : (
+                        <a
+                          href={exp.certificate}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="custom-btn text-xs py-2 px-4 flex items-center gap-1.5"
+                        >
+                          <span>🏆</span> Certificate
+                        </a>
+                      ))}
                   </div>
                 )}
               </div>

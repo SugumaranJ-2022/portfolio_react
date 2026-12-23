@@ -14,7 +14,7 @@ export const personalInfo = {
   phone: "+91 93617 45535",
   location: "Chennai, India",
   resume: "/data/Certificates/Sugumaran_Resume.pdf",
-  photo: "/data/images/portfolio_fixed.png",
+  photo: "/data/images/portfolio_fixed.webp",
   github: "https://github.com/SugumaranJ-2022",
   linkedin: "https://www.linkedin.com/in/sugumaran-j-a12879254",
   instagram: "https://www.instagram.com/_sugumaran_04_/",
@@ -97,7 +97,7 @@ export const projects = [
     tech: ["React", "JavaScript", "HTML", "CSS", "AI"],
     github: "https://github.com/SugumaranJ-2022/srm-timetable",
     live: "https://srm-timetable-one.vercel.app/",
-    image: "/data/images/srm timetabe.png",
+    image: "/data/images/srm timetabe.webp",
     featured: true,
   },
   {
@@ -120,12 +120,12 @@ export const projects = [
     tech: ["Python", "AI", "Machine Learning", "Computer Vision"],
     github: "https://github.com/SugumaranJ-2022/VeriMedia_AI",
     live: "https://verify-media-ai.vercel.app/",
-    image: "/data/images/verimedia-ai.png",
+    image: "/data/images/verimedia-ai.webp",
     featured: true,
   },
   {
     title: "AJIO Clone – E-Commerce",
-    period: "Jun 2026 – Aug 2026 (Indiwebpro - Internship work)",
+    period: "Jun 2026 – Aug 2026 (IndiWebPros - Internship work)",
     description: "Responsive AJIO-inspired e-commerce platform featuring product browsing, category filtering, product details, shopping cart, coupons, ratings, delivery estimation, and a modern responsive user interface.",
     tech: ["HTML5", "CSS3", "JavaScript", "React.js", "Firebase", "REST APIs"],
     github: "https://github.com/SugumaranJ-2022/ajio",
@@ -135,7 +135,7 @@ export const projects = [
   },
   {
     title: "Electricity Bill Calculator",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "Web application to calculate electricity bills based on power consumption with an intuitive interface and instant bill estimation.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -146,7 +146,7 @@ export const projects = [
   },
   {
     title: "Grade Calculator",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "Interactive grade calculator that computes student grades, percentages, and performance based on entered marks.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -157,7 +157,7 @@ export const projects = [
   },
   {
     title: "Movie Ticket Booking System",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "Movie ticket booking application with seat selection, ticket pricing, and booking confirmation in a responsive interface.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -168,7 +168,7 @@ export const projects = [
   },
   {
     title: "Restaurant Bill Generator",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "Restaurant billing application that calculates order totals, generates bills, and provides a simple user-friendly interface.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -179,7 +179,7 @@ export const projects = [
   },
   {
     title: "Cricket Scoreboard",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "Cricket scoreboard application for tracking runs, wickets, overs, and match progress with real-time score updates.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -190,7 +190,7 @@ export const projects = [
   },
   {
     title: "Bank Management Simulator",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "Bank management simulator supporting account creation, deposits, withdrawals, balance inquiry, and transaction handling.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -201,7 +201,7 @@ export const projects = [
   },
   {
     title: "ATM Simulator",
-    period: "Indiwebpro - Internship practice work",
+    period: "IndiWebPros - Internship practice work",
     description:
       "ATM simulator that enables cash withdrawals, deposits, balance checking, and basic banking operations through an interactive interface.",
     tech: ["HTML", "CSS", "JavaScript"],
@@ -251,7 +251,7 @@ export const projects = [
     tech: ["HTML", "CSS", "JavaScript"],
     github: "https://github.com/SugumaranJ-2022/portfolio",
     live: "https://jsugumaran.netlify.app/",
-    image: "/data/images/portfolio.png",
+    image: "/data/images/portfolio.webp",
   },
   {
     title: "PreBooking — Movie Ticket Booking",
@@ -310,7 +310,7 @@ export const experience = [
   {
     role: "AI Engineering Intern",
     company: "Cruvels",
-    duration: "August 2026 – November 2026",
+    duration: "August 2026 – Currently Working",
     type: "Fully Remote",
     joiningDate: "13 August 2026",
     status: "Currently Working",
@@ -337,14 +337,14 @@ export const experience = [
     nda: "/data/Certificates/Cruvels_NDA_Sugumaran_J.pdf",
   },
   {
-    role: "Full Stack Development Intern",
+    role: "Full Stack Developer Intern",
     company: "IndiWebPros",
     duration: "June 2026 – August 2026",
     type: "Virtual",
     project: "AJIO Clone – E-Commerce",
 
     responsibilities: [
-      "Selected for the 8-week IndiWebPros Full Stack Development Internship Program.",
+      "Selected for the 8-week IndiWebPros Full Stack Developer Internship Program.",
       "Developed a responsive AJIO-inspired e-commerce platform using HTML5, CSS3, JavaScript, React.js, Firebase, and REST APIs.",
       "Implemented key e-commerce features including product browsing, category filtering, product details, shopping cart, coupons, ratings, and delivery estimation.",
       "Contributed to live technical modules, practical assignments, coding exercises, and community sprints.",
@@ -454,7 +454,7 @@ export const education = [
     institution: "SRM Institute of Science and Technology (Kattankulathur Campus)",
     location: "Chennai",
     year: "2025 – 2027",
-    score: "CGPA Till 2nd Sem: 9.92",
+    score: "CGPA Till 3rd Sem: 9.66",
     status: "current",
   },
   {
@@ -462,7 +462,7 @@ export const education = [
     institution: "Guru Nanak College (Autonomous)",
     location: "Chennai",
     year: "2022 – 2025",
-    score: "CGPA 7. 985",
+    score: "CGPA 7.985",
     status: "completed",
     certificate: "/data/Certificates/consolidate.pdf",
   },
@@ -516,7 +516,7 @@ export const conferences = [
     links: [
       {
         label: "View Certificate",
-        href: "/data/images/good_performance.png"
+        href: "/data/images/good_performance.webp"
       }
     ]
   },

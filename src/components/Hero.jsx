@@ -1,6 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { personalInfo } from "../data/portfolioData";
+import { personalInfo, projects, techStack } from "../data/portfolioData";
 
 function ParticleCanvas() {
   const ref = useRef(null);
@@ -142,6 +142,32 @@ const socials = [
   },
 ];
 
+function AnimatedStat({ target, suffix = "", fallback }) {
+  const [value, setValue] = useState(0);
+
+  useEffect(() => {
+    if (typeof target !== "number") return;
+    let raf;
+    const duration = 1200;
+    const start = performance.now();
+
+    const tick = (now) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      setValue(Math.round(eased * target));
+      if (progress < 1) {
+        raf = requestAnimationFrame(tick);
+      }
+    };
+
+    raf = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+
+  if (typeof target !== "number") return fallback;
+  return `${value}${suffix}`;
+}
+
 export default function Hero({ theme }) {
   const typedText = useTyping(
     personalInfo.taglines || ["Building Modern Web Apps"]
@@ -149,10 +175,12 @@ export default function Hero({ theme }) {
 
   const sectionBg = theme === "dark" ? "#050810" : "#f7fbff";
 
+  const totalSkills = techStack.reduce((sum, group) => sum + group.skills.length, 0);
+
   return (
     <section
       id="home"
-      className="relative min-h-screen w-full flex items-center overflow-hidden transition-all duration-700 pt-10 pb-2 lg:pt-10 lg:pb-2"
+      className="relative min-h-screen w-full flex items-center overflow-hidden transition-all duration-700 pt-24 pb-10 sm:pt-28 lg:pt-24 lg:pb-12"
       style={{ backgroundColor: sectionBg }}
     >
       {/* Background Gradient Mesh */}
@@ -170,47 +198,52 @@ export default function Hero({ theme }) {
         <ParticleCanvas />
       </div>
 
-      <div className="relative z-10 max-w-7xl mx-auto w-full px-6 flex items-center justify-between">
-        <div className="relative w-full overflow-hidden bg-transparent p-6 lg:p-12">
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="relative w-full overflow-hidden bg-transparent p-2 sm:p-6 lg:p-10">
           {/* Home Page Grid */}
-          <div className="grid lg:grid-cols-[55%_45%] gap-12 items-center">
+          <div className="grid lg:grid-cols-[1.15fr_0.85fr] gap-8 sm:gap-10 lg:gap-12 items-center">
 
             {/* LEFT Column */}
-            <div className="flex flex-col justify-center text-left z-10 max-w-2xl order-2 lg:order-1">
-              <span className={`text-base lg:text-lg font-semibold tracking-wider mb-2 ${theme === 'dark' ? 'text-cyan-400' : 'text-blue-600'}`}>
+            <div className="flex flex-col justify-center items-center text-center lg:items-start lg:text-left z-10 max-w-2xl mx-auto lg:mx-0 order-2 lg:order-1">
+              <div className="availability-pill mb-4">
+                <span className="availability-dot" aria-hidden="true" />
+                <span>Available for Opportunities</span>
+              </div>
+
+              <span className={`text-sm sm:text-base lg:text-lg font-semibold tracking-wider mb-2 ${theme === 'dark' ? 'text-cyan-400' : 'text-blue-600'}`}>
                 Hello, I'm
               </span>
 
-              <h1 className="text-4xl lg:text-6xl font-black mb-3 tracking-tight leading-none">
+              <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black mb-3 tracking-tight leading-tight">
                 <span className="bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 bg-clip-text text-transparent">
                   {personalInfo.name}
                 </span>
               </h1>
 
-              <h2 className={`text-xl lg:text-2xl font-bold mb-4 tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
+              <h2 className={`text-lg sm:text-xl lg:text-2xl font-bold mb-3 sm:mb-4 tracking-wide ${theme === 'dark' ? 'text-white' : 'text-slate-800'}`}>
                 {personalInfo.role}
               </h2>
 
-              <div className={`text-lg lg:text-xl font-medium mb-6 h-8 flex items-center ${theme === 'dark' ? 'text-cyan-300' : 'text-blue-700'}`}>
+              <div className={`text-base sm:text-lg lg:text-xl font-medium mb-4 sm:mb-6 h-8 flex items-center justify-center lg:justify-start ${theme === 'dark' ? 'text-cyan-300' : 'text-blue-700'}`}>
                 <span>{typedText}</span>
                 <span className="w-[2px] h-[1.1em] bg-current ml-1 animate-pulse" />
               </div>
 
-              <p className={`text-sm lg:text-base mb-8 leading-relaxed ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>
+              <p className={`text-sm sm:text-base mb-6 sm:mb-8 leading-relaxed ${theme === 'dark' ? 'text-slate-300' : 'text-slate-600'}`}>
                 {personalInfo.summary}
               </p>
 
               {/* Buttons */}
-              <div className="flex flex-wrap gap-4 mb-6">
+              <div className="flex flex-wrap justify-center lg:justify-start gap-3 sm:gap-4 mb-6 w-full sm:w-auto">
                 <a
                   href="#projects"
-                  className="px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 transform hover:-translate-y-0.5 transition-all duration-200"
+                  className="px-5 sm:px-6 py-2.5 rounded-full text-sm font-bold text-white shadow-lg bg-gradient-to-r from-blue-600 to-cyan-500 hover:from-blue-700 hover:to-cyan-600 transform hover:-translate-y-0.5 transition-all duration-200 whitespace-nowrap"
                 >
                   View Projects
                 </a>
                 <a
                   href="#contact"
-                  className={`px-6 py-2.5 rounded-full text-sm font-bold border-2 transform hover:-translate-y-0.5 transition-all duration-200 backdrop-blur-md ${theme === 'dark'
+                  className={`px-5 sm:px-6 py-2.5 rounded-full text-sm font-bold border-2 transform hover:-translate-y-0.5 transition-all duration-200 backdrop-blur-md whitespace-nowrap ${theme === 'dark'
                     ? 'border-white/20 text-white bg-white/5 hover:bg-white/10 hover:border-white/40'
                     : 'border-blue-600/30 text-blue-600 bg-blue-600/5 hover:bg-blue-600/10 hover:border-blue-600/60'
                     }`}
@@ -220,13 +253,14 @@ export default function Hero({ theme }) {
               </div>
 
               {/* Socials */}
-              <div className="flex gap-3">
+              <div className="flex justify-center lg:justify-start gap-3">
                 {socials.map((s) => (
                   <a
                     key={s.label}
                     href={s.href}
                     target="_blank"
                     rel="noreferrer"
+                    aria-label={s.label}
                     className={`w-10 h-10 rounded-full flex items-center justify-center border transition-all duration-200 ${theme === 'dark'
                       ? 'bg-slate-900/40 border-slate-700/50 text-slate-300 hover:text-cyan-400 hover:border-cyan-400/50'
                       : 'bg-white/60 border-slate-200 text-slate-700 hover:text-blue-600 hover:border-blue-600/50 shadow-sm'
@@ -239,7 +273,7 @@ export default function Hero({ theme }) {
             </div>
 
             {/* RIGHT Column (Profile Photo) */}
-            <div className="flex justify-center items-center z-10 w-full order-1 lg:order-2 mb-10 lg:mb-0">
+            <div className="flex justify-center items-center z-10 w-full order-1 lg:order-2 mb-2 lg:mb-0">
               <motion.div
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -247,7 +281,7 @@ export default function Hero({ theme }) {
                 className="relative flex justify-center items-center"
               >
                 {/* Glow behind the photo */}
-                <div className={`absolute -inset-6 rounded-full blur-3xl opacity-30 animate-pulse transition-colors duration-700 ${theme === 'dark' ? 'bg-gradient-to-r from-cyan-400 to-purple-600' : 'bg-gradient-to-r from-blue-400 to-indigo-600'
+                <div className={`absolute -inset-4 sm:-inset-6 rounded-full blur-3xl opacity-30 animate-pulse transition-colors duration-700 ${theme === 'dark' ? 'bg-gradient-to-r from-cyan-400 to-purple-600' : 'bg-gradient-to-r from-blue-400 to-indigo-600'
                   }`} />
 
                 {/* Pulsing ring decoration */}
@@ -263,7 +297,7 @@ export default function Hero({ theme }) {
                     repeat: Infinity,
                     ease: "easeInOut"
                   }}
-                  className={`relative w-[240px] h-[240px] sm:w-[280px] sm:h-[280px] lg:w-[350px] lg:h-[350px] rounded-full overflow-hidden border-4 shadow-2xl transition-all duration-700 ${theme === 'dark'
+                  className={`relative w-[200px] h-[200px] sm:w-[260px] sm:h-[260px] md:w-[290px] md:h-[290px] lg:w-[320px] lg:h-[320px] xl:w-[360px] xl:h-[360px] rounded-full overflow-hidden border-4 shadow-2xl transition-all duration-700 ${theme === 'dark'
                     ? 'border-slate-800/80 shadow-cyan-500/20'
                     : 'border-white shadow-blue-500/15'
                     }`}
@@ -280,21 +314,23 @@ export default function Hero({ theme }) {
           </div>
 
           {/* Full-width Stats Section */}
-          <div className="mt-6 pt-6 border-t border-slate-500/10 dark:border-slate-400/10 w-full z-10 relative">
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="mt-8 pt-6 border-t border-slate-500/10 dark:border-slate-400/10 w-full z-10 relative">
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8">
               {[
-                { icon: "🚀", number: "20+", label: "Projects Completed" },
-                { icon: "</>", number: "8+", label: "Technologies" },
-                { icon: "👥", number: "100%", label: "Commitment" },
-                { icon: "🎯", number: "24/7", label: "Learning" },
+                { icon: "🚀", target: projects.length, suffix: "+", label: "Projects Completed" },
+                { icon: "</>", target: totalSkills, suffix: "+", label: "Skills & Tools" },
+                { icon: "👥", target: 100, suffix: "%", label: "Commitment" },
+                { icon: "🎯", fallback: "24/7", label: "Learning" },
               ].map((item, i) => (
-                <div key={i} className="flex items-center justify-start md:justify-center gap-4">
-                  <div className="w-12 h-12 rounded-full flex items-center justify-center text-xl bg-blue-600/10 text-blue-600 dark:bg-cyan-500/10 dark:text-cyan-400 shrink-0 shadow-sm">
+                <div key={i} className="flex items-center justify-start md:justify-center gap-3 sm:gap-4 min-w-0">
+                  <div className="w-10 h-10 sm:w-12 sm:h-12 rounded-full flex items-center justify-center text-base sm:text-xl bg-blue-600/10 text-blue-600 dark:bg-cyan-500/10 dark:text-cyan-400 shrink-0 shadow-sm">
                     {item.icon}
                   </div>
-                  <div>
-                    <h4 className="text-xl md:text-2xl font-black leading-none dark:text-white text-slate-900">{item.number}</h4>
-                    <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-2 font-medium">{item.label}</p>
+                  <div className="min-w-0">
+                    <h4 className="text-lg sm:text-xl md:text-2xl font-black leading-none dark:text-white text-slate-900">
+                      <AnimatedStat target={item.target} suffix={item.suffix} fallback={item.fallback} />
+                    </h4>
+                    <p className="text-[11px] sm:text-xs md:text-sm text-slate-500 dark:text-slate-400 mt-1.5 font-medium leading-tight">{item.label}</p>
                   </div>
                 </div>
               ))}

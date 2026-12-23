@@ -3,7 +3,7 @@
 // ============================================================
 import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
-import { personalInfo } from "../data/portfolioData";
+import { experience, personalInfo, projects } from "../data/portfolioData";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -44,18 +44,18 @@ export function About() {
 
   return (
     <section id="about" className="about-section" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-16"
+          className="text-center mb-12 lg:mb-16"
         >
           <h2 className="section-title gradient-text">About Me</h2>
           <p className="section-sub mt-4">Who I am and what drives me</p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-2 gap-8 lg:gap-12 items-stretch">
           <motion.div
             variants={fadeUp}
             custom={1}
@@ -80,8 +80,8 @@ export function About() {
               </p>
 
               <p>
-                I've shipped 10+ projects — from AI-powered chat platforms to
-                e-commerce systems and code analysis tools — across three
+                I've shipped {projects.length}+ projects — from AI-powered chat platforms to
+                e-commerce systems and code analysis tools — across {experience.length}{" "}
                 internships and academic programs. I thrive at the intersection
                 of frontend polish and backend robustness.
               </p>

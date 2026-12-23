@@ -1,5 +1,5 @@
 // ============================================================
-//  Contact.jsx — Contact section new structure
+//  Contact.jsx — API-powered contact form + copy helpers
 // ============================================================
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
@@ -10,22 +10,33 @@ const fadeUp = {
   visible: (i = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.12, duration: 0.6, ease: [0.16, 1, 0.3, 1] },
+    transition: { delay: i * 0.1, duration: 0.55, ease: [0.16, 1, 0.3, 1] },
   }),
 };
 
+const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+const MAX_MESSAGE_LEN = 2000;
+
 const contactCards = [
   {
-    icon: "👩‍💻",
+    icon: "👨‍💻",
     label: "Name",
     value: personalInfo.name,
-    href: "",
+    href: null,
+  },
+  {
+    icon: "✉️",
+    label: "Email",
+    value: personalInfo.email,
+    href: `mailto:${personalInfo.email}`,
+    copyValue: personalInfo.email,
   },
   {
     icon: "📱",
     label: "Phone",
     value: personalInfo.phone,
     href: `tel:${personalInfo.phone}`,
+    copyValue: personalInfo.phone,
   },
   {
     icon: "💼",
@@ -47,63 +58,138 @@ const contactCards = [
   },
 ];
 
-export function Contact() {
+const INITIAL_FORM = {
+  name: "",
+  email: "",
+  subject: "",
+  message: "",
+  website: "", // anti-spam honeypot
+};
+
+export function Contact({ onNotify }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState(INITIAL_FORM);
+  const [fieldErrors, setFieldErrors] = useState({});
+  const [status, setStatus] = useState({ type: "idle", message: "", showMailtoFallback: false });
+  const [copiedLabel, setCopiedLabel] = useState("");
 
-  const [form, setForm] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const notify = (message, type = "info") => {
+    if (typeof onNotify === "function") {
+      onNotify(message, type);
+    }
+  };
+
+  const handleCopy = async (label, value) => {
+    try {
+      await navigator.clipboard.writeText(value);
+      setCopiedLabel(label);
+      notify(`${label} copied to clipboard!`, "success");
+      setTimeout(() => setCopiedLabel(""), 2000);
+    } catch {
+      notify(`Could not copy ${label.toLowerCase()}.`, "error");
+    }
+  };
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+    if (fieldErrors[name]) {
+      setFieldErrors((prev) => ({ ...prev, [name]: "" }));
+    }
   };
 
-  const handleSubmit = (e) => {
+  const validateClient = () => {
+    const errors = {};
+    if (form.name.trim().length < 2) {
+      errors.name = "Please enter your name (at least 2 characters).";
+    }
+    if (!EMAIL_REGEX.test(form.email.trim())) {
+      errors.email = "Please enter a valid email address.";
+    }
+    if (form.message.trim().length < 10) {
+      errors.message = "Please write at least 10 characters.";
+    } else if (form.message.length > MAX_MESSAGE_LEN) {
+      errors.message = `Message must be ${MAX_MESSAGE_LEN} characters or fewer.`;
+    }
+    return errors;
+  };
+
+  const buildMailtoHref = () => {
+    const subject = form.subject.trim() || "Portfolio Contact";
+    const body = `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`;
+    return `mailto:${personalInfo.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
-    const subject = form.subject || "Portfolio Contact";
+    const errors = validateClient();
+    if (Object.keys(errors).length > 0) {
+      setFieldErrors(errors);
+      setStatus({
+        type: "error",
+        message: "Please fix the highlighted fields and try again.",
+        showMailtoFallback: false,
+      });
+      return;
+    }
 
-    const body = `Name: ${form.name}
-Email: ${form.email}
+    setStatus({ type: "loading", message: "", showMailtoFallback: false });
 
-Message:
-${form.message}`;
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
 
-    const mailtoLink = `mailto:${personalInfo.email}?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(body)}`;
+      const data = await response.json().catch(() => ({}));
 
-    window.location.href = mailtoLink;
+      if (!response.ok || !data.ok) {
+        if (data.errors) setFieldErrors(data.errors);
+        const errorMsg = data.error || "Unable to send your message right now.";
+        setStatus({
+          type: "error",
+          message: errorMsg,
+          showMailtoFallback: true,
+        });
+        notify(errorMsg, "error");
+        return;
+      }
 
-    setSent(true);
-
-    setForm({
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    });
-
-    setTimeout(() => setSent(false), 3000);
+      const successMsg =
+        data.message || "Message sent! Thanks for reaching out — I'll get back to you soon.";
+      setStatus({ type: "success", message: successMsg, showMailtoFallback: false });
+      setForm(INITIAL_FORM);
+      setFieldErrors({});
+      notify(
+        data.mode === "local" ? "Message saved to local backend!" : "Message sent successfully!",
+        "success"
+      );
+    } catch {
+      const offlineMsg =
+        "Email service is unreachable right now. Please try again or send directly via your email app below.";
+      setStatus({
+        type: "error",
+        message: offlineMsg,
+        showMailtoFallback: true,
+      });
+      notify("Could not reach email API.", "error");
+    }
   };
+
+  const isLoading = status.type === "loading";
 
   return (
     <section id="contact" className="contact-section" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-14"
+          className="text-center mb-12 lg:mb-14"
         >
           <h2 className="section-title gradient-text">Contact Me</h2>
           <p className="section-sub mt-4">
@@ -124,18 +210,18 @@ ${form.message}`;
             <p>I’m always open to discussing new opportunities.</p>
 
             <div className="contact-info-list">
-              {contactCards.map((card, index) => (
-                <div key={index} className="contact-info-item">
+              {contactCards.map((card) => (
+                <div key={card.label} className="contact-info-item">
                   <div className="contact-info-icon">{card.icon}</div>
 
-                  <div>
+                  <div className="flex-1 min-w-0">
                     <h4>{card.label}</h4>
 
                     {card.href ? (
                       <a
                         href={card.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                        target={card.href.startsWith("http") ? "_blank" : undefined}
+                        rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       >
                         {card.value}
                       </a>
@@ -143,6 +229,17 @@ ${form.message}`;
                       <span>{card.value}</span>
                     )}
                   </div>
+
+                  {card.copyValue && (
+                    <button
+                      type="button"
+                      onClick={() => handleCopy(card.label, card.copyValue)}
+                      className="contact-copy-btn"
+                      aria-label={`Copy ${card.label}`}
+                    >
+                      {copiedLabel === card.label ? "Copied ✓" : "Copy"}
+                    </button>
+                  )}
                 </div>
               ))}
             </div>
@@ -179,50 +276,129 @@ ${form.message}`;
           >
             <h3>Send a Message</h3>
             <p>
-              Have a question or want to work together? Send me a message
-              directly.
+              Messages are delivered straight through my backend email API.
             </p>
 
-            <form onSubmit={handleSubmit} className="contact-form">
-              <label>Your Name</label>
-              <input
-                name="name"
-                value={form.name}
-                onChange={handleChange}
-                required
-                placeholder="John "
-              />
+            <form onSubmit={handleSubmit} className="contact-form" noValidate>
+              {/* Hidden anti-spam honeypot */}
+              <div className="sr-only" aria-hidden="true">
+                <label htmlFor="contact-website">Website</label>
+                <input
+                  id="contact-website"
+                  name="website"
+                  type="text"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={form.website}
+                  onChange={handleChange}
+                />
+              </div>
 
-              <label>E-Mail Address</label>
-              <input
-                type="email"
-                name="email"
-                value={form.email}
-                onChange={handleChange}
-                required
-                placeholder="john@gmail.com"
-              />
+              <div>
+                <label htmlFor="contact-name">Your Name *</label>
+                <input
+                  id="contact-name"
+                  name="name"
+                  value={form.name}
+                  onChange={handleChange}
+                  required
+                  placeholder="John Doe"
+                  aria-invalid={Boolean(fieldErrors.name)}
+                />
+                {fieldErrors.name && (
+                  <p className="contact-field-error">{fieldErrors.name}</p>
+                )}
+              </div>
 
-              <label>Subject</label>
-              <input
-                name="subject"
-                value={form.subject}
-                onChange={handleChange}
-                placeholder="Collaboration"
-              />
+              <div>
+                <label htmlFor="contact-email">E-Mail Address *</label>
+                <input
+                  id="contact-email"
+                  type="email"
+                  name="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  required
+                  placeholder="john@gmail.com"
+                  aria-invalid={Boolean(fieldErrors.email)}
+                />
+                {fieldErrors.email && (
+                  <p className="contact-field-error">{fieldErrors.email}</p>
+                )}
+              </div>
 
-              <label>Message</label>
-              <textarea
-                name="message"
-                value={form.message}
-                onChange={handleChange}
-                required
-                rows={6}
-                placeholder="Tell me about the Collaboration !...."
-              />
+              <div>
+                <label htmlFor="contact-subject">Subject</label>
+                <input
+                  id="contact-subject"
+                  name="subject"
+                  value={form.subject}
+                  onChange={handleChange}
+                  placeholder="Collaboration or Job Opportunity"
+                  aria-invalid={Boolean(fieldErrors.subject)}
+                />
+                {fieldErrors.subject && (
+                  <p className="contact-field-error">{fieldErrors.subject}</p>
+                )}
+              </div>
 
-              <button type="submit">
-                {sent ? "Message Sent!" : "👉 Send Message ↗ 👈"}
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <label htmlFor="contact-message">Message *</label>
+                  <span className="contact-char-count">
+                    {form.message.length}/{MAX_MESSAGE_LEN}
+                  </span>
+                </div>
+                <textarea
+                  id="contact-message"
+                  name="message"
+                  value={form.message}
+                  onChange={handleChange}
+                  required
+                  maxLength={MAX_MESSAGE_LEN}
+                  rows={5}
+                  placeholder="Tell me about your project or opportunity..."
+                  aria-invalid={Boolean(fieldErrors.message)}
+                />
+                {fieldErrors.message && (
+                  <p className="contact-field-error">{fieldErrors.message}</p>
+                )}
+              </div>
+
+              {status.message && (
+                <div
+                  role={status.type === "error" ? "alert" : "status"}
+                  className={`contact-status-banner ${
+                    status.type === "success" ? "is-success" : "is-error"
+                  }`}
+                >
+                  <p>{status.message}</p>
+                  {status.showMailtoFallback && (
+                    <a
+                      href={buildMailtoHref()}
+                      className="contact-fallback-link"
+                    >
+                      Open in Email App ↗
+                    </a>
+                  )}
+                </div>
+              )}
+
+              <button
+                type="submit"
+                disabled={isLoading}
+                className="contact-submit-btn"
+              >
+                {isLoading ? (
+                  <>
+                    <span className="btn-spinner" aria-hidden="true" />
+                    Sending...
+                  </>
+                ) : status.type === "success" ? (
+                  "✓ Message Sent — Send Another"
+                ) : (
+                  "Send Message ↗"
+                )}
               </button>
             </form>
           </motion.div>

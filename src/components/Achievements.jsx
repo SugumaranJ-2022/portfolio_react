@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { motion, useInView } from "framer-motion";
-import { conferences } from "../data/portfolioData";
+import { conferences, experience, projects } from "../data/portfolioData";
+import { isImageAssetUrl } from "./Lightbox";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 50 },
@@ -14,8 +15,8 @@ const fadeUp = {
 const achievementHighlights = [
   {
     icon: "🚀",
-    title: "8+ Full Stack Applications Deployed",
-    desc: "Built and shipped production-grade apps across e-commerce, AI platforms, portals, and management systems.",
+    title: `${projects.length}+ Applications Built & Deployed`,
+    desc: "Shipped real-world apps across e-commerce, AI platforms, legal portals, and management systems.",
   },
   {
     icon: "🤖",
@@ -23,13 +24,13 @@ const achievementHighlights = [
     desc: "Developed AI-powered platforms using OpenAI APIs and Claude, integrating multi-model routing to automate tasks by ~50%.",
   },
   {
-    icon: "⚡",
-    title: "Performance Optimization Expert",
-    desc: "Consistently improved application performance and reduced load times across all internship and personal projects.",
+    icon: "💼",
+    title: `${experience.length} Internships & Roles Completed`,
+    desc: "Hands-on engineering experience contributing to production web apps, APIs, and performance optimization.",
   },
 ];
 
-function AchievementCard({ item, index, inView }) {
+function AchievementCard({ item, index, inView, onPreviewImage }) {
   const [imgError, setImgError] = useState(false);
 
   return (
@@ -95,36 +96,48 @@ function AchievementCard({ item, index, inView }) {
 
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-2 mt-auto">
-          {item.links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="certificate-btn"
-              style={{ fontSize: "0.85rem", padding: "6px 12px" }}
-            >
-              🖼️ {link.label}
-            </a>
-          ))}
+          {item.links.map((link) =>
+            isImageAssetUrl(link.href) && onPreviewImage ? (
+              <button
+                key={link.label}
+                type="button"
+                onClick={() => onPreviewImage({ src: link.href, title: `${item.title} — ${link.label}` })}
+                className="certificate-btn"
+                style={{ fontSize: "0.85rem", padding: "6px 12px", border: "none", cursor: "pointer" }}
+              >
+                🖼️ {link.label}
+              </button>
+            ) : (
+              <a
+                key={link.label}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="certificate-btn"
+                style={{ fontSize: "0.85rem", padding: "6px 12px" }}
+              >
+                📄 {link.label}
+              </a>
+            )
+          )}
         </div>
       </div>
     </motion.div>
   );
 }
 
-export default function Achievements() {
+export default function Achievements({ onPreviewImage }) {
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
 
   return (
     <section id="achievements" className="section-pad" ref={ref}>
-      <div className="max-w-7xl mx-auto px-6">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-14"
+          className="text-center mb-12 lg:mb-14"
         >
           <h2 className="section-title gradient-text">
             Conferences & Achievements
@@ -135,9 +148,15 @@ export default function Achievements() {
         </motion.div>
 
         {/* Achievements Grid (Matching Projects layout style) */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto mb-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6 mb-12 sm:mb-16">
           {conferences.map((item, i) => (
-            <AchievementCard key={item.title} item={item} index={i} inView={inView} />
+            <AchievementCard
+              key={item.title}
+              item={item}
+              index={i}
+              inView={inView}
+              onPreviewImage={onPreviewImage}
+            />
           ))}
         </div>
 

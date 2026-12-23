@@ -4,6 +4,7 @@
 import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import { education } from "../data/portfolioData";
+import { isImageAssetUrl } from "./Lightbox";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 40 },
@@ -18,7 +19,7 @@ const fadeUp = {
   }),
 };
 
-export function Education() {
+export function Education({ onPreviewImage }) {
   const ref = useRef(null);
 
   const inView = useInView(ref, {
@@ -28,14 +29,14 @@ export function Education() {
 
   return (
     <section id="education" className="section-pad" ref={ref}>
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
 
         {/* Section Heading */}
         <motion.div
           variants={fadeUp}
           initial="hidden"
           animate={inView ? "visible" : "hidden"}
-          className="text-center mb-16"
+          className="text-center mb-12 lg:mb-16"
         >
           <h2 className="section-title gradient-text">
             Education
@@ -47,7 +48,7 @@ export function Education() {
         </motion.div>
 
         {/* Education Cards */}
-        <div className="grid md:grid-cols-2 gap-6">
+        <div className="grid sm:grid-cols-2 gap-5 sm:gap-6">
           {education.map((edu, i) => (
             <motion.div
               key={i}
@@ -55,7 +56,7 @@ export function Education() {
               custom={i + 1}
               initial="hidden"
               animate={inView ? "visible" : "hidden"}
-              className="glass glass-hover p-6 rounded-2xl relative overflow-hidden"
+              className="glass glass-hover p-5 sm:p-6 rounded-2xl relative overflow-hidden flex flex-col"
             >
 
               {/* Accent Corner */}
@@ -80,7 +81,7 @@ export function Education() {
                 {/* Current Badge */}
                 {edu.status === "current" && (
                   <span
-                    className="badge text-xs"
+                    className="badge text-xs whitespace-nowrap shrink-0"
                     style={{
                       background: "rgba(0,212,255,0.15)",
                       borderColor: "#081e22",
@@ -120,7 +121,7 @@ export function Education() {
               </p>
 
               {/* Score & Year */}
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-3 mb-4">
                 <span className="font-bold text-lg gradient-text-gold">
                   {edu.score}
                 </span>
@@ -135,16 +136,28 @@ export function Education() {
                 </span>
               </div>
               {/* Certificate Button */}
-              {edu.certificate && (
-                <a
-                  href={edu.certificate}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="custom-btn mt-4"
-                >
-                  View Certificate
-                </a>
-              )}
+              {edu.certificate &&
+                (isImageAssetUrl(edu.certificate) && onPreviewImage ? (
+                  <button
+                    type="button"
+                    onClick={() =>
+                      onPreviewImage({ src: edu.certificate, title: edu.degree })
+                    }
+                    className="custom-btn mt-auto self-start"
+                    style={{ border: "none", cursor: "pointer" }}
+                  >
+                    Preview Certificate
+                  </button>
+                ) : (
+                  <a
+                    href={edu.certificate}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="custom-btn mt-auto self-start"
+                  >
+                    View Certificate
+                  </a>
+                ))}
             </motion.div>
           ))}
         </div>

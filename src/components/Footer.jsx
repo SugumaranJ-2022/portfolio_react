@@ -79,7 +79,13 @@ export function Footer() {
 
       <button
         className="footer-top-btn"
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() => {
+          const currentHash = window.location.hash || "#home";
+          if (currentHash !== "#home") {
+            window.history.pushState({ section: "#home" }, "", window.location.pathname);
+          }
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }}
         aria-label="Back to top"
       >
         ↑
