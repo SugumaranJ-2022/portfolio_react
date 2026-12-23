@@ -16,6 +16,7 @@ const fadeUp = {
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const MAX_MESSAGE_LEN = 2000;
+const CLEAN_PHONE = personalInfo.phone.replace(/\s+/g, "");
 
 const contactCards = [
   {
@@ -35,7 +36,8 @@ const contactCards = [
     icon: "📱",
     label: "Phone",
     value: personalInfo.phone,
-    href: `tel:${personalInfo.phone}`,
+    href: `tel:${CLEAN_PHONE}`,
+    isPhone: true,
     copyValue: personalInfo.phone,
   },
   {
@@ -89,6 +91,14 @@ export function Contact({ onNotify }) {
       setTimeout(() => setCopiedLabel(""), 2000);
     } catch {
       notify(`Could not copy ${label.toLowerCase()}.`, "error");
+    }
+  };
+
+  const handlePhoneClick = () => {
+    const isDesktop = !window.matchMedia("(pointer: coarse)").matches && window.innerWidth >= 1024;
+    if (isDesktop && navigator.clipboard) {
+      navigator.clipboard.writeText(personalInfo.phone).catch(() => {});
+      notify(`Phone number ${personalInfo.phone} copied!`, "info");
     }
   };
 
@@ -251,6 +261,7 @@ export function Contact({ onNotify }) {
                     {card.href ? (
                       <a
                         href={card.href}
+                        onClick={card.isPhone ? handlePhoneClick : undefined}
                         target={card.href.startsWith("http") ? "_blank" : undefined}
                         rel={card.href.startsWith("http") ? "noopener noreferrer" : undefined}
                       >
@@ -294,7 +305,11 @@ export function Contact({ onNotify }) {
                 <i className="fab fa-whatsapp"></i> WhatsApp
               </a>
 
-              <a href={`tel:${personalInfo.phone}`} className="contact-btn call">
+              <a
+                href={`tel:${CLEAN_PHONE}`}
+                onClick={handlePhoneClick}
+                className="contact-btn call"
+              >
                 📞 Call
               </a>
             </div>

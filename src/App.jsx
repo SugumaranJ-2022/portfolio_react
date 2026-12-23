@@ -144,7 +144,7 @@ export default function App() {
             <Achievements onPreviewImage={setLightboxItem} />
             <Contact onNotify={showToast} />
           </main>
-          <Footer />
+          <Footer onNotify={showToast} />
           <Toast toast={toast} onClose={() => setToast(null)} />
           <Lightbox
             item={lightboxItem}
