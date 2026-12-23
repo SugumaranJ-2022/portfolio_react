@@ -159,6 +159,37 @@ export function Contact({ onNotify }) {
         return;
       }
 
+      if (data.mode === "web3forms-client" && data.accessKey) {
+        const w3fRes = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            access_key: data.accessKey,
+            subject: `[Portfolio] ${form.subject.trim() || "Portfolio Contact Inquiry"}`,
+            from_name: form.name.trim(),
+            name: form.name.trim(),
+            email: form.email.trim(),
+            message: form.message.trim(),
+            replyto: form.email.trim(),
+          }),
+        });
+
+        const w3fData = await w3fRes.json().catch(() => ({}));
+        if (!w3fRes.ok || w3fData.success === false) {
+          const w3fErr = w3fData.message || "Unable to deliver your message via Web3Forms.";
+          setStatus({
+            type: "error",
+            message: w3fErr,
+            showMailtoFallback: true,
+          });
+          notify(w3fErr, "error");
+          return;
+        }
+      }
+
       const successMsg =
         data.message || "Message sent! Thanks for reaching out — I'll get back to you soon.";
       setStatus({ type: "success", message: successMsg, showMailtoFallback: false });

@@ -243,14 +243,15 @@ export async function handleContactRequest(body, { clientIp = "unknown", env = p
     }
 
     if (provider === "web3forms") {
-      await sendViaWeb3Forms(record, env);
+      // Web3Forms Free plan blocks server-side fetch (403); validate & rate-limit here,
+      // then hand off the public access key to submit directly from the browser.
       return {
         status: 200,
         payload: {
           ok: true,
-          mode: "web3forms",
+          mode: "web3forms-client",
           id: record.id,
-          message: "Message sent! Thanks for reaching out — I'll get back to you soon.",
+          accessKey: env.WEB3FORMS_ACCESS_KEY,
         },
       };
     }
