@@ -101,6 +101,39 @@ export const projects = [
     featured: true,
   },
   {
+    title: "AgentFlow AI",
+    period: "2026",
+    description:
+      "Autonomous multi-agent AI platform featuring intelligent task planning, visual workflow automation, multi-model AI integration, RAG-powered knowledge retrieval, and real-time execution monitoring.",
+    tech: ["React", "TypeScript", "Python", "FastAPI", "LangGraph", "PostgreSQL", "Generative AI"],
+    github: "https://github.com/SugumaranJ-2022/agentflow_AI",
+    live: "",
+    image: "/data/images/agentflow-ai.webp",
+    featured: true,
+  },
+  {
+    title: "LivePoll",
+    period: "2026",
+    description:
+      "Real-time polling and audience engagement platform featuring instant voting, interactive analytics, live result visualization, QR code sharing, and secure poll management.",
+    tech: ["React", "JavaScript", "Go", "Gin", "MongoDB", "Redis", "SSE"],
+    github: "https://github.com/SugumaranJ-2022/live_poll",
+    live: "https://live-poll-flax.vercel.app/",
+    image: "/data/images/live-poll.webp",
+    featured: true,
+  },
+  {
+    title: "CareerPilot AI",
+    period: "2026",
+    description:
+      "AI-powered career development and recruitment platform featuring ATS resume analysis, intelligent mock interviews, personalized career roadmaps, coding assessments, and recruiter dashboards.",
+    tech: ["React", "TypeScript", "Python", "FastAPI", "Tailwind CSS", "SQLAlchemy", "AI"],
+    github: "https://github.com/SugumaranJ-2022/careerpilot-ai",
+    live: "",
+    image: "/data/images/careerpilot-ai.webp",
+    featured: true,
+  },
+  {
     title: "Indian Legal Dataset Portal",
     period: "Cruvels - 2026",
     description:
@@ -402,20 +435,6 @@ export const experience = [
 
     certificate:
       "/data/Certificates/AI-Powered Cloud Engineer Virtual Internship.pdf",
-  },
-  {
-    role: "Web Development Intern",
-    company: "Sysslan IT Solutions",
-    duration: "March 2026 – May 2026",
-    type: "Virtual",
-    responsibilities: [
-      "Selected as Web Development Intern for real-world project development.",
-      "Worked on research, documentation, and development strategies.",
-      "Contributed to implementation of web features and modules.",
-      "Collaborated in a professional team environment.",
-    ],
-    skills: ["HTML", "CSS", "JavaScript", "Web Development", "Team Collaboration"],
-    offerLetter: "/data/Certificates/Offer_Letter_Sysslan_IT_Solutions.jpg",
   },
   {
     role: "Python Full Stack Developer",
